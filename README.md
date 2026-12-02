@@ -1,4 +1,39 @@
-# Poker Hub — v1.3.9 · a solid heart that stays blue
+# Poker Hub — v1.4.0 · one list, filters that drop down, names that split
+
+### What changed in v1.4.0 (02/12/2026)
+
+- **Log a past night is one list.** No "I played / I sat out", no separate
+  boxes for his own money: his row goes in the Players list like anyone's,
+  and the app picks it out by his name (shown under the list as
+  "You: Ernest · +HK$2,450"). No row with his name — Review asks which is
+  him, or whether he sat out. Nothing is focused when the form opens, so
+  the iPhone no longer jumps straight into the calendar.
+- **Nothing typed is lost.** Review now has **Back to the form** instead of
+  a Cancel that emptied it, and the form is kept as a draft on the device —
+  a closed form or a reopened app comes back to it ("Picked up where you
+  left off · Start over"). Filing it clears the draft.
+- **Players is a list with Excel-style filters.** The "makes the most /
+  least" cards are gone. Three columns that fit an iPhone — Player, Nights
+  and one figure — each head a dropdown: sort either way; Find a name or an
+  alias as you type; filter by type of player, by nights played (1+ to
+  10+), or up/down overall; and pick which figure the third column shows
+  (net, a night, an hour, bought in, up %). A funnel marks a filtered
+  column; the choice is remembered.
+- **A name that was never them splits off with its nights.** Taking "big
+  boy" off James's names used to leave big boy's games inside James's. Now
+  tapping the name asks which nights were big boy's, then moves them —
+  hands and all — to a player of that name (the existing one if there is
+  one). "Drop the name only" is still there for a spelling that was never
+  anybody, and **Move nights to someone else** fixes a night that went to
+  the wrong person after the name is already gone. Undo covers both.
+- **Each night now records the name it came in under** (and a merge keeps
+  it), so a future split comes pre-ticked. Nights filed before 1.4.0 are
+  ticked only where a hand from that night has the seat under that name.
+- **No sideways scrolling.** The Nights venue filter is one dropdown; venue
+  suggestions wrap; iOS date and time fields can no longer widen a form;
+  the five-column breakdowns fit a 375 pt screen. A test walks every tab,
+  sheet and dropdown at 375, 393 and 402 pt. The one sideways strip kept on
+  purpose is the name picker when seating someone at the table.
 
 ### What changed in v1.3.9 (21/11/2026)
 
@@ -411,9 +446,10 @@ hands he played, as bars, with the grades. **The coach on you**: the read
 when one has been written, and **Send hands to the coach** either way.
 
 **Log a past night.** A night that happened without the app: date, time
-sat down, venue, stakes, hours, *I played / I sat out*, his money, and a
-roster of names with buy-in and cash-out (names autocomplete from the
-people he has played). The form writes a tracker file in memory and sends
+sat down, venue, stakes, hours, and one list of players with buy-in and
+cash-out — his own row among them, recognised by his name (names
+autocomplete from the people he has played; since 1.4.0 there is no
+separate *I played / I sat out*). The form writes a tracker file in memory and sends
 it through **the same importer a settle uses** — the same identity step
 for every name, the same preview, the same refusals. The form says when
 the money does not balance and by how much, and files it anyway, marked.
@@ -975,10 +1011,10 @@ already sitting there.
   until the night is filed, then takes its `sessionId`. It never touches a
   rate, a bankroll or a settlement.
 
-**Who makes the most, and who makes the least.** The Players tab is now a
-league table, from counted chips only — net, per night, per hour, nights,
-what they bought in for, how often they finish up. Sortable on any column,
-with the two ends named outright at the top. A player page adds their best
+**The players list.** The Players tab is a table from counted chips only —
+net, per night, per hour, nights, what they bought in for, how often they
+finish up (since 1.4.0: three columns with Excel-style dropdowns, no
+"makes the most / least" cards). A player page adds their best
 and worst night, the run they are on, their rebuys read off the night's own
 timeline, and what Ernest did on the nights they were there — labelled a
 correlation, because they may simply sit at the good games.
