@@ -1,4 +1,34 @@
-# Poker Hub — v1.4.1 · one name per person
+# Poker Hub — v1.5.0 · who is who, and large titles
+
+### What changed in v1.5.0 (03/12/2026)
+
+- **Every night that comes in is checked person by person — you
+  included.** Filing a past night, or importing a home game tracker file,
+  now opens **Who is who**: each name as typed, joined by a line to the
+  person it will go to. A join the app is sure of (your own name, a name or
+  alias already on file) is a tick. Anything else is a **?**: a close
+  spelling ("Ken" → Kenneth?), a name nobody has (a new player), or two
+  rows on one person. The questions sit at the top; the ticks below them as
+  thin lines. **File the night** stays greyed out until every ? is settled.
+- **Press the ? for the evidence.** The row opens in place: why the app
+  thinks so ("“Ken” is the start of “Kenneth” — the only close name among
+  your 51 players"), their nights, net and last seen, and their last three
+  nights. Then **That's Kenneth**, **Someone else** (a search of everyone,
+  with Me at the top) or **New person** (a name of your own; a name
+  somebody already answers to is refused and says whose it is). Several new
+  people at once: **Add all as new**. Any tick can be tapped and changed.
+- **What you settle sticks.** "Ken" joined to Kenneth becomes one of
+  Kenneth's names, so next time it is a tick. Going Back to the form and
+  returning asks nothing twice. Settling a live night is unchanged — every
+  seat was already picked from your list at the table.
+- **Large titles with a search bar.** Nights, Players and Me open on a big
+  serif title; Nights and Players have a search bar under it. Players
+  searches every name a person answers to (it was inside the Player
+  dropdown); Nights finds a night by venue, date as written (14/10/2026),
+  stakes or anyone who played. Scroll down and the title tucks into the
+  top bar. Tonight is unchanged. The verdict on Me steps down a size so the
+  title is the one headline.
+
 
 ### What changed in v1.4.1 (02/12/2026)
 
