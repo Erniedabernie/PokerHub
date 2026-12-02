@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="eds-version" content="2.0.0">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="1.4.1">
 <meta name="theme-color" content="#050a0e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#edf3ff" media="(prefers-color-scheme: light)">
 <meta name="description" content="One store for the home game: buy-ins, hands, reads, settlement, ledger.">
 <!--
-  Poker Hub 1.4.0 · EDB design system 2.0.0
+  Poker Hub 1.4.1 · EDB design system 2.0.0
   Single file, zero network requests, works from file:// and from GitHub Pages
   Built 2026-12-02 · © Ernest Tung
 -->
@@ -11424,7 +11424,7 @@ window.MARK_PATHS = {
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.4.0';
+  var APP_VERSION = '1.4.1';
   var EDS_VERSION = '2.0.0';
 
   var Settle = window.PHSettle, Layers = window.PHLayers, Ident = window.PHIdentity;
@@ -13940,7 +13940,7 @@ window.MARK_PATHS = {
     var dir = PF.dir === 1 ? 1 : -1;
     rows.sort(function (a, b) {
       var r = 0;
-      if (PF.sort === 'name') r = a.name.localeCompare(b.name) * dir;
+      if (PF.sort === 'name') r = pfName(a).localeCompare(pfName(b)) * dir;
       else if (PF.sort === 'nights') r = (a.nights - b.nights) * dir;
       else {
         var va = pfValue(a, PF.col), vb = pfValue(b, PF.col);
@@ -13948,10 +13948,11 @@ window.MARK_PATHS = {
         if (va == null || vb == null) r = (va == null) - (vb == null);
         else r = (va - vb) * dir;
       }
-      return r || a.name.localeCompare(b.name);
+      return r || pfName(a).localeCompare(pfName(b));
     });
     return rows;
   }
+  function pfName(x) { return shownName(store.playerById(x.id)) || x.name; }
   function pfHead(col, label, numeric) {
     var sorted = PF.sort === col;
     return '<th' + (numeric ? ' class="n"' : '') + '><button class="thbtn' + (PF.open === col ? ' open' : '') +
@@ -14018,8 +14019,7 @@ window.MARK_PATHS = {
         var al = pfAliases(x.id);
         return '<tr class="clickable" data-act="go" data-to="player" data-id="' + esc(x.id) + '"' +
           (pfMatchesQ(x, PF.q) ? '' : ' hidden') + ' data-names="' + esc([x.name].concat(al).join('\n').toLowerCase()) + '">' +
-          '<td>' + esc(x.name) + readTag(x.id) +
-          (al.length ? '<span class="alias">also ' + esc(al.join(', ')) + '</span>' : '') + '</td>' +
+          '<td>' + esc(pfName(x)) + readTag(x.id) + '</td>' +
           '<td class="n">' + x.nights + '</td>' +
           '<td class="n ' + (PF.col === 'winRate' || PF.col === 'volume' ? '' : cls(pfValue(x, PF.col) || 0)) + '">' + pfCell(x, PF.col) + '</td>' +
           '</tr>';
@@ -14081,8 +14081,7 @@ window.MARK_PATHS = {
       '<button class="btn btn-ghost phead-gear" data-act="player-settings" data-id="' +
       esc(p.id) + '">' + icon('gear', 15) + ' Settings</button></div>';
 
-    var als = aliasesOf(p);
-    if (als) h += '<p class="hint">Also answers to ' + esc(als) + '.</p>';
+    /* One name on the page; the others live in Settings. */
 
     /* **The read comes before the money.** Ernest, 10/09/2026: what he
        wants from a profile is *"player tendencies and labelling"* — the
@@ -14319,6 +14318,28 @@ window.MARK_PATHS = {
         cur.tells.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     }
     return h + '<p class="dmeta">By ' + esc(whoWrote(cur)) + ' · ' + esc(fmtDate(cur.asOf)) + '</p></div>';
+  }
+
+  /**
+   * One name per person, the fullest he has for them (Ernest, 02/12/2026:
+   * "each player just show one of the names, usually the full name").
+   * A longer spelling of the same first name wins — "James Hooi" over
+   * "James" and "James H" — but never a different name altogether ("big
+   * boy"), and never an initial over a word.
+   */
+  function shownName(p) {
+    if (!p) return '';
+    var best = String(p.name || '').trim();
+    var words = function (x) { return x.split(/\s+/).filter(Boolean); };
+    var first = (words(best)[0] || '').toLowerCase();
+    var full = function (ws) { return ws.every(function (w) { return w.replace(/[.']/g, '').length >= 2; }); };
+    (p.aliases || []).forEach(function (a) {
+      a = String(a || '').trim();
+      var ws = words(a), bw = words(best);
+      if (!a || (ws[0] || '').toLowerCase() !== first || !full(ws)) return;
+      if (!full(bw) || ws.length > bw.length || (ws.length === bw.length && a.length > best.length)) best = a;
+    });
+    return best;
   }
 
   function aliasesOf(p) {
@@ -14932,7 +14953,7 @@ window.MARK_PATHS = {
     }
     if (VIEW.name === 'player') {
       var p = store.playerById(VIEW.id);
-      if (p) { title = p.name; sub = 'Player'; }
+      if (p) { title = shownName(p); sub = 'Player'; }
     }
     if (VIEW.name === 'hand') {
       var hd = store.handById(VIEW.id);

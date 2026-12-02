@@ -1,4 +1,13 @@
-# Poker Hub — v1.4.0 · one list, filters that drop down, names that split
+# Poker Hub — v1.4.1 · one name per person
+
+### What changed in v1.4.1 (02/12/2026)
+
+- **Each player shows one name, the fullest.** The Players list drops the
+  "also …" line and the player page drops "Also answers to". Where a
+  longer spelling of the same first name is on file it is the one shown —
+  "James Hooi" over "James" and "James H" — never a different name ("big
+  boy") and never an initial over a word. The other names stay in the
+  player's Settings, still work in Find, and still match at import.
 
 ### What changed in v1.4.0 (02/12/2026)
 
