@@ -1,4 +1,26 @@
-# Poker Hub — v1.5.0 · who is who, and large titles
+# Poker Hub — v1.5.1 · one game, one night
+
+### What changed in v1.5.1 (03/12/2026)
+
+- **A night never folds into another game.** A past night typed in on a
+  date that already had a game used to be merged into it — its money
+  written over his result for that night, its players added to it. Now a
+  second game on a date is always its own night. Who is who says so at the
+  top before anything is filed: *"You already have a night on 28/11/2026:
+  Bel-air, 6 people. This is filed as a separate night — one game, one
+  night. If the date is wrong, change it first."*
+- **The same game filed twice is still one night.** A tracker file or a
+  live night with the same start time is the same table — a corrected
+  file updates its rows in place. A typed-in night counts as the same game
+  only if the people and every amount (yours included) match.
+- **Hands first, money later.** If you recorded hands for a date and that
+  night has no money yet, filing the money asks: *the same game, or a
+  separate night?*
+- **Undo names the night, and gives back what you typed.** Data → Undo
+  now reads "the night you logged for 28/11/2026 at Floral Towers", and
+  undoing it puts the form back in Log a past night, so a wrong date is one
+  fix rather than a retype.
+
 
 ### What changed in v1.5.0 (03/12/2026)
 
