@@ -1,4 +1,21 @@
-# Poker Hub — v1.5.1 · one game, one night
+# Poker Hub — v1.5.2 · the header stays, the figures fit
+
+### What changed in v1.5.2 (07/12/2026)
+
+- **The large title is the header, and it stays.** Nights, Players and Me
+  keep their big title at the top with the gear, and the search bar sits
+  in the header under it. Nothing scrolls it away, and there is no second,
+  empty bar for the page to slide under. Tonight is unchanged.
+- **Every figure fits its box.** A number too wide for its box (the Result
+  on Me was the worst) now steps down in size until every digit shows,
+  instead of running out of the box or being cut short. Tested to eight
+  digits at 375 and 402 pt. A hand's note on a night wraps instead of
+  ending in "…".
+- **No mark on the pages.** The monogram, version and © line are gone from
+  the foot of every page; they stay in the settings menu.
+- **Tonight loads no "last night".** With no night running it shows only
+  the three buttons; Nights has every night.
+
 
 ### What changed in v1.5.1 (03/12/2026)
 
